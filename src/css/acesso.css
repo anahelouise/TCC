@@ -1,41 +1,43 @@
-@import url('https://fonts.googleapis.com/css?family=Poppins:200,300,400,500,600,700,800,900&display=swap');
+@import url('https://fonts.googleapis.com/css?family=Poppins:200,300,400,500,600,700,800,900&display=swap'); 
 
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
 }
 
 html, body {
-    height: 100%;
-    width: 100%;
+  height: 100%;
+  width: 100%;
 }
 
 body {
-    background-color: #ffffff;
-    margin: 0 auto;
-    height: 100vh;
-    display: flex; /* para alinhar horizontalmente as seções */
+  display: flex;
+  height: 100vh;
+  background-color: #ffffff;
 }
 
 /* Gradiente à esquerda */
 .gradiente {
-  width: 70%;               /* ocupa 70% da largura */
-  height: 100vh;            /* altura total da tela */
+  width: 70%;
+  height: 100vh;
   background: linear-gradient(to right, #1E4145, #2CA677, #8ED49A);
-  /* REMOVI position: fixed para não sobrepor */
+}
+
+/* Área do formulário à direita */
+.login-container {
+  width: 30%;
   display: flex;
   justify-content: center;
   align-items: center;
-  color: white;
-  padding: 20px;
+  background: #ffffff;
 }
 
-.login-container {
-  background: #ffffff;
-  padding: 2rem 2.5rem;
-  margin: auto 0 auto 0; /* centralizar verticalmente */
+/* Formulário */
+.form-login {
+  width: 100%;
+  max-width: 420px;
 }
 
 .form-login h2 {
@@ -78,48 +80,8 @@ input::placeholder {
   color: #495152;
 }
 
-/* Wrapper para o input da senha + botão olho */
-.password-wrapper {
-  position: relative;
-  display: flex;
-  align-items: center;
-}
 
-.password-wrapper input {
-  flex: 1;
-  margin-bottom: 0;
-}
-
-.toggle-password {
-  position: absolute;
-  right: 12px;
-  background: none;
-  border: none;
-  color: #2CA677;
-  font-size: 1.2rem;
-  cursor: pointer;
-  user-select: none;
-  padding: 0;
-  line-height: 1;
-}
-
-/* Link "esqueci minha senha" */
-.forgot-password {
-  display: inline-block;
-  margin: 0.7rem 0 1.7rem;
-  font-size: 0.85rem;
-  color: #2CA677;
-  text-decoration: none;
-  font-weight: 600;
-  cursor: pointer;
-  transition: color 0.3s;
-}
-
-.forgot-password:hover {
-  color: #1d694d;
-}
-
-/* Botão Entrar */
+/* Botão */
 .btn-login {
   width: 100%;
   padding: 14px 0;
@@ -131,8 +93,24 @@ input::placeholder {
   border-radius: 8px;
   cursor: pointer;
   transition: background-color 0.3s ease;
+  margin-top: 0.5rem;
 }
 
 .btn-login:hover {
   background-color: #1d694d;
+}
+
+/* Links */
+.forgot-password {
+  display: block;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: #2CA677;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s;
+}
+
+.forgot-password:hover {
+  color: #1d694d;
 }

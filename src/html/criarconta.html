@@ -1,44 +1,47 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Criar conta | PetOS</title>
-    <link rel="shortcut icon" href="../img/favicon.ico" type="image/x-icon">
-    <link rel="stylesheet" href="../css/acesso.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Criar Conta | PetOS</title>
+  <link rel="shortcut icon" href="../img/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="../css/acesso.css">
 </head>
 
 <body>
-    <section class="gradiente"></section>
-        <section class="login-container">
+  <!-- Gradiente lateral -->
+  <section class="gradiente"></section>
+
+  <!-- Formulário de cadastro -->
+  <section class="login-container">
     <form class="form-login" id="form-cadastro">
-        <h2>Crie sua conta no PetOS</h2>
-        <p>Soluções práticas para otimizar o seu dia a dia.</p>
+      <h2>Crie sua conta no PetOS</h2>
+      <p>Soluções práticas para otimizar o seu dia a dia.</p>
 
-        <label for="nome">Nome</label>
-        <input type="text" id="nome" name="nome" placeholder="Digite seu nome completo" required>
+      <label for="nome">Nome</label>
+      <input type="text" id="nome" name="nome" placeholder="Digite seu nome completo" required>
 
-        <label for="email">E-mail</label>
-        <input type="email" id="email" name="email" placeholder="Digite seu e-mail" required>
+      <label for="email">E-mail</label>
+      <input type="email" id="email" name="email" placeholder="Digite seu e-mail" required>
 
-        <label for="confirm-email">Confirme seu E-mail</label>
-        <input type="email" id="confirm-email" name="confirm-email" placeholder="Confirme seu e-mail" required>
+      <label for="confirm-email">Confirme seu E-mail</label>
+      <input type="email" id="confirm-email" name="confirm-email" placeholder="Confirme seu e-mail" required>
 
-        <label for="senha">Senha</label>
-        <div class="password-wrapper">
-            <input type="password" id="senha" name="senha" placeholder="Digite sua senha" required>
-        </div>
+      <label for="senha">Senha</label>
+      <div class="password-wrapper">
+        <input type="password" id="senha" name="senha" placeholder="Digite sua senha" required>
+      </div>
 
-        <a href="#" class="forgot-password">Esqueci minha senha</a>
+      <button type="submit" class="btn-login">Cadastrar</button>
 
-        <button type="submit" class="btn-login">Cadastrar</button>
-
-        <a href="login.html" class="forgot-password">Já tem uma conta? <strong>faça login!</strong></a>
+      <a href="login.html" class="forgot-password">
+        Já tem uma conta? <strong>Faça login!</strong>
+      </a>
     </form>
-</section>
+  </section>
 
-        <script src="../js/cadastro.js"></script>
+  <script src="../js/cadastro.js"></script>
 </body>
 
 </html>
