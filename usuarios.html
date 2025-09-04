@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lista de Usuários Cadastrados</title>
+
+    <!-- Importando fonte Poppins do Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f5f7fa;
+            padding: 30px;
+            color: #333;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            /* remove margens padrão */
+        }
+
+        #lista-usuarios {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgb(0 0 0 / 0.1);
+            padding: 20px 25px;
+            width: 800px;
+            margin-bottom: 20px;
+        }
+
+        #lista-usuarios ul {
+            list-style-type: none;
+            padding-left: 0;
+            
+        }
+
+        #lista-usuarios li {
+            padding: 12px 10px;
+            border-bottom: 1px solid #ddd;
+            font-size: 16px;
+        }
+
+        #lista-usuarios li:last-child {
+            border-bottom: none;
+        }
+
+        #lista-usuarios strong {
+            color: #000000;
+            font-weight: 600;
+        }
+
+        #lista-usuarios p {
+            font-style: italic;
+            color: #666;
+        }
+
+        #limpar-storage {
+            background-color: #e04e4e;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            font-weight: 600;
+        }
+
+        #limpar-storage:hover {
+            background-color: #b93a3a;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Usuários Cadastrados</h1>
+    <div id="lista-usuarios"></div>
+
+    <button id="limpar-storage">Limpar Usuários Cadastrados</button>
+
+    <script>
+        function mostrarUsuariosNaTela() {
+            const usuarios = JSON.parse(localStorage.getItem("usuariosCadastrados")) || [];
+            const container = document.getElementById("lista-usuarios");
+
+            if (usuarios.length === 0) {
+                container.innerHTML = "<p>Nenhum usuário cadastrado.</p>";
+                return;
+            }
+
+            let html = "<ul>";
+            usuarios.forEach(user => {
+                html += `<li><strong>Nome:</strong> ${user.nome} | <strong>E-mail:</strong> ${user.email} | <strong>Senha:</strong> ${user.senha}</li>`;
+            });
+            html += "</ul>";
+
+            container.innerHTML = html;
+        }
+
+        mostrarUsuariosNaTela();
+
+        document.getElementById('limpar-storage').addEventListener('click', () => {
+            localStorage.removeItem('usuariosCadastrados');
+            alert('Lista de usuários cadastrados foi limpa!');
+            mostrarUsuariosNaTela(); // Atualiza a lista após limpar
+        });
+    </script>
+
+</body>
+
+</html>
